@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Introduction to OOP — Object Oriented Pattern and Design | MBSTU ICT</title>
+<meta name="description" content="What Object Oriented Programming is, why it exists, and how classes and objects work in Java." />
+<link rel="icon" href="../../assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">
+      <img class="brand-mark" src="../../assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html">Courses</a>
+      <a class="dept-link" href="../../dept-info.html" title="ICT Department info">
+        <img src="../../assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="editor-layout">
+    <aside class="file-tree">
+      <div class="file-tree-title">oop / modules</div>
+      <a href="module-01-introduction.html" class="active"><span class="num">01</span> Introduction to OOP</a>
+      <a href="module-02-encapsulation.html"><span class="num">02</span> Encapsulation</a>
+      <a href="module-03-constructors.html"><span class="num">03</span> Constructors &amp; Initialization</a>
+      <a href="module-04-inheritance.html"><span class="num">04</span> Inheritance</a>
+      <a href="module-05-polymorphism.html"><span class="num">05</span> Polymorphism</a>
+      <a href="module-06-abstraction.html"><span class="num">06</span> Abstraction</a>
+      <a href="module-07-interfaces.html"><span class="num">07</span> Interfaces</a>
+      <a href="module-08-static-members.html"><span class="num">08</span> Static vs Instance</a>
+      <a href="module-09-solid-principles.html"><span class="num">09</span> SOLID Principles</a>
+      <a href="module-10-design-patterns.html"><span class="num">10</span> Design Patterns</a>
+    </aside>
+
+    <div class="editor-main">
+      <div class="tab-bar">
+        <a href="../../index.html">Courses</a><span class="sep">/</span>
+        <a href="index.html">ObjectOrientedPatternAndDesign</a><span class="sep">/</span>
+        <span class="current">module-01-introduction.html</span>
+      </div>
+
+      <span class="module-kicker">Module 01 / 10</span>
+      <h1 class="mt-0">Introduction to OOP</h1>
+
+      <div class="objectives">
+        <h4>By the end of this module, you'll be able to:</h4>
+        <ul>
+          <li>Explain what Object Oriented Programming (OOP) is and why it replaced purely procedural code</li>
+          <li>Tell the difference between a class and an object</li>
+          <li>Name the four pillars of OOP</li>
+          <li>Write your first Java class with fields, a method, and a main() entry point</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        
+      <h3>Why OOP?</h3>
+      <p>Procedural programming organizes a program as a list of functions acting on data that is passed around between them. That works fine for small scripts, but as a program grows, the data and the functions that touch it drift apart — it becomes hard to know what can change a piece of data, and from where.</p>
+      <p>Object Oriented Programming (OOP) fixes this by bundling data and the behaviour that operates on that data into a single unit: an <strong>object</strong>. Instead of asking "which function do I call, and what data do I pass it?", you ask "which object is responsible for this, and what can I ask it to do?"</p>
+
+      <h3>Class vs. Object</h3>
+      <p>A <code>class</code> is a blueprint. It describes what fields (data) and methods (behaviour) something will have — but it isn't a real thing yet, the same way an architect's blueprint isn't a house you can live in.</p>
+      <p>An <code>object</code> is an actual instance built from that blueprint, sitting in memory with its own copy of the data described by the class. You can create many objects from one class, just like a builder can construct many houses from one blueprint — each with a different owner, address, and paint colour, but the same overall structure.</p>
+
+      <h3>The four pillars</h3>
+      <p>Almost everything in this course is a variation on four ideas, which later modules cover one at a time:</p>
+      <ul>
+        <li><strong>Encapsulation</strong> — hiding an object's internal state and only exposing it through controlled methods</li>
+        <li><strong>Inheritance</strong> — letting one class reuse and extend the behaviour of another</li>
+        <li><strong>Polymorphism</strong> — treating different objects through a common interface and letting each respond in its own way</li>
+        <li><strong>Abstraction</strong> — modelling only the details that matter for the problem at hand, hiding the rest</li>
+      </ul>
+
+      <h3>Procedural vs. OOP, side by side</h3>
+      <p>Here's the same small task — printing a student's details — written both ways, so the difference is concrete rather than abstract.</p>
+
+      <h3>Anatomy of a Java class</h3>
+      <p>A Java class typically has three things: <strong>fields</strong> (the data it holds), a <strong>constructor</strong> (how it gets built), and <strong>methods</strong> (what it can do). The example below defines a simple <code>Car</code> class and then creates two <code>Car</code> objects from it in a separate class that contains <code>main()</code>, the entry point every standalone Java program starts from.</p>
+    
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>ProceduralStyle.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class ProceduralStyle {
+    // data and behaviour are separate — nothing stops any function
+    // anywhere in the program from reading or changing &quot;name&quot; or &quot;roll&quot;
+    public static void main(String[] args) {
+        String name = &quot;Rafi&quot;;
+        int roll = 101;
+        printStudent(name, roll);
+    }
+
+    static void printStudent(String name, int roll) {
+        System.out.println(name + &quot; (&quot; + roll + &quot;)&quot;);
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Car.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Car {
+    // fields — the data each Car object will hold
+    private String brand;
+    private int speed;
+
+    // constructor — how a Car object gets built
+    public Car(String brand) {
+        this.brand = brand;
+        this.speed = 0;
+    }
+
+    // methods — what a Car object can do
+    public void accelerate(int amount) {
+        speed += amount;
+        System.out.println(brand + &quot; is now going &quot; + speed + &quot; km/h&quot;);
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Main.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Main {
+    public static void main(String[] args) {
+        // two objects, built from the same class, holding different data
+        Car myCar = new Car(&quot;Toyota&quot;);
+        Car friendsCar = new Car(&quot;Honda&quot;);
+
+        myCar.accelerate(40);
+        friendsCar.accelerate(25);
+    }
+}</code></pre>
+      </div>
+
+      <div class="takeaways">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>A class is a blueprint; an object is a real instance built from it, with its own copy of the data</li>
+          <li>OOP bundles data and behaviour together instead of keeping functions and data separate</li>
+          <li>Every OOP concept you&#x27;ll learn next builds on encapsulation, inheritance, polymorphism, and abstraction</li>
+        </ul>
+      </div>
+
+      <div class="module-pager">
+        <a class="pager-link prev" href="index.html"><span class="dir">&larr; Back</span><span class="title">Course overview</span></a>
+        <a class="pager-link next" href="module-02-encapsulation.html">
+          <span class="dir">Next &rarr;</span>
+          <span class="title">02 · Encapsulation</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="../../dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="../../js/script.js"></script>
+</body>
+</html>

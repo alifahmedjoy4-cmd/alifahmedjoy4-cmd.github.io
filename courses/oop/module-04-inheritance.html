@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inheritance — Object Oriented Pattern and Design | MBSTU ICT</title>
+<meta name="description" content="How Java classes reuse and extend behaviour from a parent class using extends and super." />
+<link rel="icon" href="../../assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">
+      <img class="brand-mark" src="../../assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html">Courses</a>
+      <a class="dept-link" href="../../dept-info.html" title="ICT Department info">
+        <img src="../../assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="editor-layout">
+    <aside class="file-tree">
+      <div class="file-tree-title">oop / modules</div>
+      <a href="module-01-introduction.html"><span class="num">01</span> Introduction to OOP</a>
+      <a href="module-02-encapsulation.html"><span class="num">02</span> Encapsulation</a>
+      <a href="module-03-constructors.html"><span class="num">03</span> Constructors &amp; Initialization</a>
+      <a href="module-04-inheritance.html" class="active"><span class="num">04</span> Inheritance</a>
+      <a href="module-05-polymorphism.html"><span class="num">05</span> Polymorphism</a>
+      <a href="module-06-abstraction.html"><span class="num">06</span> Abstraction</a>
+      <a href="module-07-interfaces.html"><span class="num">07</span> Interfaces</a>
+      <a href="module-08-static-members.html"><span class="num">08</span> Static vs Instance</a>
+      <a href="module-09-solid-principles.html"><span class="num">09</span> SOLID Principles</a>
+      <a href="module-10-design-patterns.html"><span class="num">10</span> Design Patterns</a>
+    </aside>
+
+    <div class="editor-main">
+      <div class="tab-bar">
+        <a href="../../index.html">Courses</a><span class="sep">/</span>
+        <a href="index.html">ObjectOrientedPatternAndDesign</a><span class="sep">/</span>
+        <span class="current">module-04-inheritance.html</span>
+      </div>
+
+      <span class="module-kicker">Module 04 / 10</span>
+      <h1 class="mt-0">Inheritance</h1>
+
+      <div class="objectives">
+        <h4>By the end of this module, you'll be able to:</h4>
+        <ul>
+          <li>Explain the IS-A relationship that inheritance models</li>
+          <li>Use extends to create a subclass and super to reach the parent class</li>
+          <li>Override a parent method to give a subclass its own behaviour</li>
+          <li>Follow a multilevel inheritance chain across three classes</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        
+      <h3>The IS-A relationship</h3>
+      <p>Inheritance lets one class (the <strong>subclass</strong>) reuse the fields and methods of another (the <strong>superclass</strong>), and add or change what it needs. It models an IS-A relationship: a <code>Dog</code> IS-A <code>Animal</code>, a <code>Car</code> IS-A <code>Vehicle</code>. If that sentence doesn't sound natural, inheritance is probably the wrong tool.</p>
+      <p>In Java, a class extends exactly one other class, using the <code>extends</code> keyword. The subclass automatically gets every non-private field and method the superclass has — it doesn't need to redeclare them.</p>
+
+      <h3>super — reaching the parent</h3>
+      <p><code>super(...)</code>, called as the first line of a subclass constructor, runs the parent class's constructor first, so the inherited part of the object gets initialized properly before the subclass adds its own fields. <code>super.methodName()</code> calls the parent's version of a method from inside an overridden one.</p>
+
+      <h3>Overriding a method</h3>
+      <p>When a subclass defines a method with the exact same name, parameters, and return type as one in its superclass, it <strong>overrides</strong> it — replacing the inherited behaviour with its own. The <code>@Override</code> annotation isn't required, but it's good practice: it makes the compiler check that you're actually overriding something, catching typos.</p>
+
+      <h3>Multilevel inheritance</h3>
+      <p>A subclass can itself be extended further, forming a chain: <code>Animal → Dog → Puppy</code>. Each level inherits everything above it, so a <code>Puppy</code> has access to what both <code>Dog</code> and <code>Animal</code> defined.</p>
+    
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Animal.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Animal {
+    protected String name;
+
+    public Animal(String name) {
+        this.name = name;
+    }
+
+    public void makeSound() {
+        System.out.println(name + &quot; makes a generic animal sound.&quot;);
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Dog.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Dog extends Animal { // Dog IS-A Animal
+
+    public Dog(String name) {
+        super(name); // build the inherited part first
+    }
+
+    @Override
+    public void makeSound() {
+        System.out.println(name + &quot; barks: Woof!&quot;);
+    }
+
+    public static void main(String[] args) {
+        Animal generic = new Animal(&quot;Creature&quot;);
+        Dog rex = new Dog(&quot;Rex&quot;);
+
+        generic.makeSound(); // &quot;Creature makes a generic animal sound.&quot;
+        rex.makeSound();     // &quot;Rex barks: Woof!&quot; — overridden behaviour
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Puppy.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Puppy extends Dog { // Puppy IS-A Dog IS-A Animal
+
+    public Puppy(String name) {
+        super(name);
+    }
+
+    @Override
+    public void makeSound() {
+        super.makeSound();          // reuse Dog&#x27;s &quot;Woof!&quot; behaviour first
+        System.out.println(name + &quot; (still a puppy) yips excitedly.&quot;);
+    }
+
+    public static void main(String[] args) {
+        Puppy buddy = new Puppy(&quot;Buddy&quot;);
+        buddy.makeSound();
+        // -&gt; &quot;Buddy barks: Woof!&quot;
+        // -&gt; &quot;Buddy (still a puppy) yips excitedly.&quot;
+    }
+}</code></pre>
+      </div>
+
+      <div class="takeaways">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>Use inheritance only when the subclass genuinely IS-A kind of the superclass</li>
+          <li>super(...) initializes the inherited part of an object before the subclass&#x27;s own fields</li>
+          <li>Overriding replaces a parent&#x27;s method with a more specific version in the subclass</li>
+          <li>Inheritance can chain across multiple levels; super.method() lets a level reuse the one above it</li>
+        </ul>
+      </div>
+
+      <div class="module-pager">
+        <a class="pager-link prev" href="module-03-constructors.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="title">03 · Constructors &amp; Initialization</span>
+        </a>
+        <a class="pager-link next" href="module-05-polymorphism.html">
+          <span class="dir">Next &rarr;</span>
+          <span class="title">05 · Polymorphism</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="../../dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="../../js/script.js"></script>
+</body>
+</html>

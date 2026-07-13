@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MBSTU ICT — Course Portfolio</title>
+<meta name="description" content="A course portfolio by an MBSTU ICT student — Object Oriented Pattern and Design, and more courses on the way." />
+<link rel="icon" href="assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <img class="brand-mark" src="assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="#courses">Courses</a>
+      <a class="dept-link" href="dept-info.html" title="ICT Department info">
+        <img src="assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">MBSTU · Dept. of ICT</span>
+        <h1>Study notes, compiled like <span class="hl">source code</span>.</h1>
+        <p class="hero-desc">A growing collection of university course material — starting with Object Oriented Pattern and Design, explained module by module with runnable Java examples. More subjects are being added over time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="courses/oop/index.html">Start OOP course →</a>
+          <a class="btn btn-ghost" href="#courses">View all courses</a>
+        </div>
+      </div>
+
+      <div class="window">
+        <div class="window-bar">
+          <span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span>
+          <span class="window-title">CoursePortfolio.java</span>
+        </div>
+        <pre><span class="code-k">public class</span> <span class="code-t">CoursePortfolio</span> {
+    <span class="code-k">private</span> <span class="code-t">String</span> author  = <span class="code-s">"alifahmedjoy4-cmd"</span>;
+    <span class="code-k">private</span> <span class="code-t">String</span> dept    = <span class="code-s">"ICT, MBSTU"</span>;
+    <span class="code-k">private int</span> modules   = <span class="code-n">10</span>;
+
+    <span class="code-k">public static void</span> <span class="code-f">main</span>(<span class="code-t">String</span>[] args) {
+        <span class="code-n">System.out.println(</span><span class="code-s">"Learn. Build. Master OOP."</span><span class="code-n">);</span>
+    }
+}<span class="caret"></span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="courses">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Course catalog</span>
+          <h2 class="mt-0">Every course, as a class.</h2>
+          <p>Each course below is modeled as a class — its modules are the methods you'll unlock as you go through it. One is fully built; the rest are staged and will open up over time.</p>
+        </div>
+      </div>
+
+      <div class="course-grid">
+
+        <!-- OOP — available -->
+        <a class="class-card" href="courses/oop/index.html">
+          <div class="class-card-head">
+            <span class="class-stereotype">&lt;&lt;course&gt;&gt;</span>
+            <span class="class-name">ObjectOrientedPatternAndDesign</span>
+          </div>
+          <div class="class-card-body">
+            <p class="class-desc">Classes, encapsulation, inheritance, polymorphism, abstraction, and core design patterns — all with Java code.</p>
+            <ul class="class-fields">
+              <li>modules: 10</li>
+              <li>language: Java</li>
+            </ul>
+          </div>
+          <div class="class-card-foot">
+            <span class="status-pill available">available</span>
+            <span class="method">+ start()</span>
+          </div>
+        </a>
+
+        <!-- Communication Engineering — soon -->
+        <a class="class-card is-locked" href="courses/communication-engineering/index.html">
+          <div class="class-card-head">
+            <span class="class-stereotype">&lt;&lt;course&gt;&gt;</span>
+            <span class="class-name">CommunicationEngineering</span>
+          </div>
+          <div class="class-card-body">
+            <p class="class-desc">Signals, modulation, and transmission systems — module content in progress.</p>
+            <ul class="class-fields">
+              <li>modules: TBD</li>
+            </ul>
+          </div>
+          <div class="class-card-foot">
+            <span class="status-pill soon">coming soon</span>
+            <span class="method">+ start()</span>
+          </div>
+        </a>
+
+        <!-- Operating System — soon -->
+        <a class="class-card is-locked" href="courses/operating-system/index.html">
+          <div class="class-card-head">
+            <span class="class-stereotype">&lt;&lt;course&gt;&gt;</span>
+            <span class="class-name">OperatingSystem</span>
+          </div>
+          <div class="class-card-body">
+            <p class="class-desc">Processes, scheduling, memory management, and concurrency — module content in progress.</p>
+            <ul class="class-fields">
+              <li>modules: TBD</li>
+            </ul>
+          </div>
+          <div class="class-card-foot">
+            <span class="status-pill soon">coming soon</span>
+            <span class="method">+ start()</span>
+          </div>
+        </a>
+
+        <!-- Microprocessor — soon -->
+        <a class="class-card is-locked" href="courses/microprocessor/index.html">
+          <div class="class-card-head">
+            <span class="class-stereotype">&lt;&lt;course&gt;&gt;</span>
+            <span class="class-name">Microprocessor</span>
+          </div>
+          <div class="class-card-body">
+            <p class="class-desc">Architecture, instruction sets, and assembly-level programming — module content in progress.</p>
+            <ul class="class-fields">
+              <li>modules: TBD</li>
+            </ul>
+          </div>
+          <div class="class-card-foot">
+            <span class="status-pill soon">coming soon</span>
+            <span class="method">+ start()</span>
+          </div>
+        </a>
+
+        <!-- Fourier Mathematics — soon -->
+        <a class="class-card is-locked" href="courses/fourier-mathematics/index.html">
+          <div class="class-card-head">
+            <span class="class-stereotype">&lt;&lt;course&gt;&gt;</span>
+            <span class="class-name">FourierMathematics</span>
+          </div>
+          <div class="class-card-body">
+            <p class="class-desc">Fourier series, transforms, and their engineering applications — module content in progress.</p>
+            <ul class="class-fields">
+              <li>modules: TBD</li>
+            </ul>
+          </div>
+          <div class="class-card-foot">
+            <span class="status-pill soon">coming soon</span>
+            <span class="method">+ start()</span>
+          </div>
+        </a>
+
+        <!-- Accounting — soon -->
+        <a class="class-card is-locked" href="courses/accounting/index.html">
+          <div class="class-card-head">
+            <span class="class-stereotype">&lt;&lt;course&gt;&gt;</span>
+            <span class="class-name">Accounting</span>
+          </div>
+          <div class="class-card-body">
+            <p class="class-desc">Financial statements, bookkeeping principles, and cost analysis — module content in progress.</p>
+            <ul class="class-fields">
+              <li>modules: TBD</li>
+            </ul>
+          </div>
+          <div class="class-card-foot">
+            <span class="status-pill soon">coming soon</span>
+            <span class="method">+ start()</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

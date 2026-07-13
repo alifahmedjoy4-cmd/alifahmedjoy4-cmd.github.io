@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Polymorphism — Object Oriented Pattern and Design | MBSTU ICT</title>
+<meta name="description" content="Compile-time polymorphism (overloading) and runtime polymorphism (overriding & dynamic dispatch) in Java." />
+<link rel="icon" href="../../assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">
+      <img class="brand-mark" src="../../assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html">Courses</a>
+      <a class="dept-link" href="../../dept-info.html" title="ICT Department info">
+        <img src="../../assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="editor-layout">
+    <aside class="file-tree">
+      <div class="file-tree-title">oop / modules</div>
+      <a href="module-01-introduction.html"><span class="num">01</span> Introduction to OOP</a>
+      <a href="module-02-encapsulation.html"><span class="num">02</span> Encapsulation</a>
+      <a href="module-03-constructors.html"><span class="num">03</span> Constructors &amp; Initialization</a>
+      <a href="module-04-inheritance.html"><span class="num">04</span> Inheritance</a>
+      <a href="module-05-polymorphism.html" class="active"><span class="num">05</span> Polymorphism</a>
+      <a href="module-06-abstraction.html"><span class="num">06</span> Abstraction</a>
+      <a href="module-07-interfaces.html"><span class="num">07</span> Interfaces</a>
+      <a href="module-08-static-members.html"><span class="num">08</span> Static vs Instance</a>
+      <a href="module-09-solid-principles.html"><span class="num">09</span> SOLID Principles</a>
+      <a href="module-10-design-patterns.html"><span class="num">10</span> Design Patterns</a>
+    </aside>
+
+    <div class="editor-main">
+      <div class="tab-bar">
+        <a href="../../index.html">Courses</a><span class="sep">/</span>
+        <a href="index.html">ObjectOrientedPatternAndDesign</a><span class="sep">/</span>
+        <span class="current">module-05-polymorphism.html</span>
+      </div>
+
+      <span class="module-kicker">Module 05 / 10</span>
+      <h1 class="mt-0">Polymorphism</h1>
+
+      <div class="objectives">
+        <h4>By the end of this module, you'll be able to:</h4>
+        <ul>
+          <li>Tell apart compile-time and runtime polymorphism</li>
+          <li>Overload a method with different parameter lists</li>
+          <li>Understand dynamic method dispatch — how Java decides which override to run</li>
+          <li>Use instanceof to safely check an object&#x27;s real type before casting</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        
+      <h3>Two kinds of polymorphism</h3>
+      <p><em>Polymorphism</em> means "many forms" — the same method call can behave differently depending on the situation. Java gives you this in two flavours:</p>
+      <ul>
+        <li><strong>Compile-time (static) polymorphism</strong> — method <em>overloading</em>. Several methods share a name but differ in their parameters; the compiler picks the right one based on the arguments you pass.</li>
+        <li><strong>Runtime (dynamic) polymorphism</strong> — method <em>overriding</em>. A parent-type reference can point to a subclass object, and Java decides which version of an overridden method to run based on the object's actual type, at runtime.</li>
+      </ul>
+
+      <h3>Overloading — same name, different signature</h3>
+      <p>Multiple <code>area()</code> methods can exist in the same class as long as their parameter lists differ — this is resolved at compile time, based on what you pass in.</p>
+
+      <h3>Dynamic dispatch — deciding at runtime</h3>
+      <p>When you call an overridden method through a superclass reference, Java looks at the actual object in memory — not the reference type — to decide which version to execute. This is what lets a single line of code, like <code>shape.area()</code>, correctly compute the area of a circle, a rectangle, or any future shape, without an if/else chain checking types.</p>
+
+      <h3>Checking the real type safely</h3>
+      <p>Occasionally you need to know an object's concrete type — for example, to call a method that only exists on one subclass. <code>instanceof</code> checks this safely before you cast, so you never risk a <code>ClassCastException</code>.</p>
+    
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Calculator.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Calculator {
+    // overloading — compile-time polymorphism
+    public double area(double side) {
+        return side * side; // square
+    }
+
+    public double area(double length, double width) {
+        return length * width; // rectangle
+    }
+
+    public static void main(String[] args) {
+        Calculator calc = new Calculator();
+        System.out.println(calc.area(4));       // calls the 1-arg version
+        System.out.println(calc.area(4, 6));     // calls the 2-arg version
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Shape.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">class Shape {
+    public double area() { return 0; }
+}
+
+class Circle extends Shape {
+    private double radius;
+    public Circle(double radius) { this.radius = radius; }
+
+    @Override
+    public double area() { return Math.PI * radius * radius; }
+}
+
+class Rectangle extends Shape {
+    private double length, width;
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+
+    @Override
+    public double area() { return length * width; }
+}
+
+public class ShapeDemo {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(3), new Rectangle(4, 5) };
+
+        // same call, different behaviour — resolved at runtime
+        for (Shape s : shapes) {
+            System.out.println(&quot;Area: &quot; + s.area());
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>InstanceofCheck.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class InstanceofCheck {
+    public static void main(String[] args) {
+        Shape[] shapes = { new Circle(2), new Rectangle(3, 4) };
+
+        for (Shape s : shapes) {
+            // check the real type before doing anything Circle-specific
+            if (s instanceof Circle c) {          // Java 16+ pattern variable
+                System.out.println(&quot;It&#x27;s a circle, area = &quot; + c.area());
+            } else if (s instanceof Rectangle r) {
+                System.out.println(&quot;It&#x27;s a rectangle, area = &quot; + r.area());
+            }
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="takeaways">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>Overloading is resolved at compile time by the arguments you pass</li>
+          <li>Overriding is resolved at runtime by the actual type of the object, not the reference type</li>
+          <li>Dynamic dispatch is what lets one line of code correctly handle many different subclasses</li>
+          <li>instanceof lets you safely check an object&#x27;s real type before casting to it</li>
+        </ul>
+      </div>
+
+      <div class="module-pager">
+        <a class="pager-link prev" href="module-04-inheritance.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="title">04 · Inheritance</span>
+        </a>
+        <a class="pager-link next" href="module-06-abstraction.html">
+          <span class="dir">Next &rarr;</span>
+          <span class="title">06 · Abstraction</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="../../dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="../../js/script.js"></script>
+</body>
+</html>

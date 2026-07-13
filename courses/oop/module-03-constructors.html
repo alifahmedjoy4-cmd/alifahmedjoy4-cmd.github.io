@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Constructors & Initialization — Object Oriented Pattern and Design | MBSTU ICT</title>
+<meta name="description" content="Default and parameterized constructors, constructor overloading, and the this keyword in Java." />
+<link rel="icon" href="../../assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">
+      <img class="brand-mark" src="../../assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html">Courses</a>
+      <a class="dept-link" href="../../dept-info.html" title="ICT Department info">
+        <img src="../../assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="editor-layout">
+    <aside class="file-tree">
+      <div class="file-tree-title">oop / modules</div>
+      <a href="module-01-introduction.html"><span class="num">01</span> Introduction to OOP</a>
+      <a href="module-02-encapsulation.html"><span class="num">02</span> Encapsulation</a>
+      <a href="module-03-constructors.html" class="active"><span class="num">03</span> Constructors &amp; Initialization</a>
+      <a href="module-04-inheritance.html"><span class="num">04</span> Inheritance</a>
+      <a href="module-05-polymorphism.html"><span class="num">05</span> Polymorphism</a>
+      <a href="module-06-abstraction.html"><span class="num">06</span> Abstraction</a>
+      <a href="module-07-interfaces.html"><span class="num">07</span> Interfaces</a>
+      <a href="module-08-static-members.html"><span class="num">08</span> Static vs Instance</a>
+      <a href="module-09-solid-principles.html"><span class="num">09</span> SOLID Principles</a>
+      <a href="module-10-design-patterns.html"><span class="num">10</span> Design Patterns</a>
+    </aside>
+
+    <div class="editor-main">
+      <div class="tab-bar">
+        <a href="../../index.html">Courses</a><span class="sep">/</span>
+        <a href="index.html">ObjectOrientedPatternAndDesign</a><span class="sep">/</span>
+        <span class="current">module-03-constructors.html</span>
+      </div>
+
+      <span class="module-kicker">Module 03 / 10</span>
+      <h1 class="mt-0">Constructors & Initialization</h1>
+
+      <div class="objectives">
+        <h4>By the end of this module, you'll be able to:</h4>
+        <ul>
+          <li>Explain what a constructor is and when it runs</li>
+          <li>Write multiple constructors for the same class (constructor overloading)</li>
+          <li>Use the this keyword to refer to the current object and to chain constructors</li>
+          <li>Validate input inside a constructor so an invalid object can never be created</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        
+      <h3>What a constructor does</h3>
+      <p>A constructor is a special block that runs exactly once, at the moment an object is created with <code>new</code>. Its job is to put the new object into a valid starting state — assigning initial values to its fields. If you don't write one, Java quietly provides an empty default constructor for you.</p>
+
+      <h3>Overloading constructors</h3>
+      <p>A class can have more than one constructor, as long as their parameter lists are different. This is called <strong>constructor overloading</strong>, and it lets an object be created in more than one way — with full details, with only the required details, or with sensible defaults filled in.</p>
+
+      <h3>The <code>this</code> keyword</h3>
+      <p><code>this</code> refers to "the object currently being built or used." It solves the common problem where a constructor parameter has the same name as a field — <code>this.name = name;</code> makes it clear that the left side is the field and the right side is the parameter. <code>this(...)</code>, used as the first line of a constructor, calls another constructor in the same class, so you can avoid repeating initialization logic.</p>
+
+      <h3>Validating inside a constructor</h3>
+      <p>Because a constructor is the one place an object always passes through before it exists, it's the natural place to reject bad input outright — by throwing an exception — rather than letting a broken object get created and fail somewhere else, later, in a more confusing way.</p>
+    
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Student.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Student {
+    private String name;
+    private int roll;
+    private String department;
+
+    // constructor 1 — full details
+    public Student(String name, int roll, String department) {
+        this.name = name;
+        this.roll = roll;
+        this.department = department;
+    }
+
+    // constructor 2 — overloaded: department defaults to &quot;ICT&quot;
+    public Student(String name, int roll) {
+        this(name, roll, &quot;ICT&quot;); // chains to constructor 1
+    }
+
+    public void introduce() {
+        System.out.println(&quot;I&#x27;m &quot; + name + &quot;, roll &quot; + roll + &quot;, dept: &quot; + department);
+    }
+
+    public static void main(String[] args) {
+        Student s1 = new Student(&quot;Rafi&quot;, 101, &quot;CSE&quot;);
+        Student s2 = new Student(&quot;Alif&quot;, 102); // uses the overloaded constructor
+
+        s1.introduce();
+        s2.introduce();
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Rectangle.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Rectangle {
+    private final double length;
+    private final double width;
+
+    public Rectangle(double length, double width) {
+        // reject an invalid object before it ever comes into existence
+        if (length &lt;= 0 || width &lt;= 0) {
+            throw new IllegalArgumentException(&quot;length and width must be positive&quot;);
+        }
+        this.length = length;
+        this.width = width;
+    }
+
+    public double area() {
+        return length * width;
+    }
+
+    public static void main(String[] args) {
+        Rectangle ok = new Rectangle(4, 5);
+        System.out.println(&quot;Area: &quot; + ok.area());
+
+        Rectangle bad = new Rectangle(-2, 5); // throws IllegalArgumentException
+    }
+}</code></pre>
+      </div>
+
+      <div class="takeaways">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>A constructor runs once, when an object is created, to set up its starting state</li>
+          <li>Overloaded constructors give callers more than one valid way to build an object</li>
+          <li>this.field = parameter resolves naming clashes; this(...) chains to another constructor</li>
+          <li>Validating inside the constructor stops an invalid object from ever existing</li>
+        </ul>
+      </div>
+
+      <div class="module-pager">
+        <a class="pager-link prev" href="module-02-encapsulation.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="title">02 · Encapsulation</span>
+        </a>
+        <a class="pager-link next" href="module-04-inheritance.html">
+          <span class="dir">Next &rarr;</span>
+          <span class="title">04 · Inheritance</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="../../dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="../../js/script.js"></script>
+</body>
+</html>

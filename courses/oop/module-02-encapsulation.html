@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Encapsulation — Object Oriented Pattern and Design | MBSTU ICT</title>
+<meta name="description" content="How to hide an object's internal state in Java using private fields and public getters/setters." />
+<link rel="icon" href="../../assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">
+      <img class="brand-mark" src="../../assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html">Courses</a>
+      <a class="dept-link" href="../../dept-info.html" title="ICT Department info">
+        <img src="../../assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="editor-layout">
+    <aside class="file-tree">
+      <div class="file-tree-title">oop / modules</div>
+      <a href="module-01-introduction.html"><span class="num">01</span> Introduction to OOP</a>
+      <a href="module-02-encapsulation.html" class="active"><span class="num">02</span> Encapsulation</a>
+      <a href="module-03-constructors.html"><span class="num">03</span> Constructors &amp; Initialization</a>
+      <a href="module-04-inheritance.html"><span class="num">04</span> Inheritance</a>
+      <a href="module-05-polymorphism.html"><span class="num">05</span> Polymorphism</a>
+      <a href="module-06-abstraction.html"><span class="num">06</span> Abstraction</a>
+      <a href="module-07-interfaces.html"><span class="num">07</span> Interfaces</a>
+      <a href="module-08-static-members.html"><span class="num">08</span> Static vs Instance</a>
+      <a href="module-09-solid-principles.html"><span class="num">09</span> SOLID Principles</a>
+      <a href="module-10-design-patterns.html"><span class="num">10</span> Design Patterns</a>
+    </aside>
+
+    <div class="editor-main">
+      <div class="tab-bar">
+        <a href="../../index.html">Courses</a><span class="sep">/</span>
+        <a href="index.html">ObjectOrientedPatternAndDesign</a><span class="sep">/</span>
+        <span class="current">module-02-encapsulation.html</span>
+      </div>
+
+      <span class="module-kicker">Module 02 / 10</span>
+      <h1 class="mt-0">Encapsulation</h1>
+
+      <div class="objectives">
+        <h4>By the end of this module, you'll be able to:</h4>
+        <ul>
+          <li>Explain what encapsulation is and the problem it solves</li>
+          <li>Mark fields private and expose them safely through getters and setters</li>
+          <li>Add validation logic inside a setter to protect an object&#x27;s state</li>
+          <li>Build a fully immutable class — one whose state can never change after construction</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        
+      <h3>Hiding the details</h3>
+      <p>Encapsulation means an object keeps its internal data <code>private</code> and only lets the outside world interact with it through a controlled set of <code>public</code> methods. Nobody outside the object can reach in and set its fields directly — they have to go through the door the object provides.</p>
+      <p>This matters because it lets an object protect its own rules. A bank account should never allow its balance to go negative through a careless assignment like <code>account.balance = -500;</code> — if <code>balance</code> is private, that line won't even compile. The only way to change it is through a method the class controls, such as <code>withdraw()</code>, which can refuse an invalid request.</p>
+
+      <h3>Getters and setters</h3>
+      <p>Since fields are private, a class usually exposes <strong>getters</strong> (to read a value) and <strong>setters</strong> (to change a value) as needed. A setter is not just a rename of the field — it's a chance to validate the new value before accepting it.</p>
+
+      <h3>A worked example</h3>
+      <p>The <code>BankAccount</code> class below keeps <code>balance</code> private. Deposits and withdrawals go through methods that check the amount is sensible before touching the field, so the object's state can never end up inconsistent.</p>
+
+      <h3>Taking it further: immutability</h3>
+      <p>The strongest form of encapsulation is a class with <em>no setters at all</em> — every field is set once, in the constructor, and never changes again. Such an object is called <strong>immutable</strong>. It's impossible for it to end up in an inconsistent state later, because there is no "later" — it never changes after it's built. Java's own <code>String</code> class works this way.</p>
+    
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>BankAccount.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class BankAccount {
+    private String owner;
+    private double balance; // nobody outside this class can touch balance directly
+
+    public BankAccount(String owner, double openingBalance) {
+        this.owner = owner;
+        this.balance = openingBalance;
+    }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println(&quot;Deposit amount must be positive.&quot;);
+            return;
+        }
+        balance += amount;
+    }
+
+    public void withdraw(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println(&quot;Withdrawal amount must be positive.&quot;);
+            return;
+        }
+        if (amount &gt; balance) {
+            System.out.println(&quot;Insufficient funds.&quot;);
+            return;
+        }
+        balance -= amount;
+    }
+
+    // getter — read-only access to balance
+    public double getBalance() {
+        return balance;
+    }
+
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount(&quot;Alif&quot;, 1000);
+        account.deposit(500);
+        account.withdraw(2000); // rejected — protects the object&#x27;s own state
+        System.out.println(&quot;Final balance: &quot; + account.getBalance());
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>ImmutablePoint.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public final class ImmutablePoint { // &quot;final&quot; — this class can&#x27;t be subclassed
+    private final double x; // &quot;final&quot; fields — can only be assigned once
+    private final double y;
+
+    public ImmutablePoint(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+
+    // getters only — no setters exist, so x and y can never change
+    public double getX() { return x; }
+    public double getY() { return y; }
+
+    // &quot;changing&quot; a point actually returns a brand new object
+    public ImmutablePoint shift(double dx, double dy) {
+        return new ImmutablePoint(x + dx, y + dy);
+    }
+
+    public static void main(String[] args) {
+        ImmutablePoint p1 = new ImmutablePoint(2, 3);
+        ImmutablePoint p2 = p1.shift(1, 1); // p1 itself is untouched
+
+        System.out.println(p1.getX() + &quot;, &quot; + p1.getY()); // 2.0, 3.0
+        System.out.println(p2.getX() + &quot;, &quot; + p2.getY()); // 3.0, 4.0
+    }
+}</code></pre>
+      </div>
+
+      <div class="takeaways">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>Private fields plus public methods let an object protect its own state instead of trusting outside code</li>
+          <li>A setter is a checkpoint — validate before you assign</li>
+          <li>An immutable class (final fields, no setters) makes an entire category of bugs impossible</li>
+        </ul>
+      </div>
+
+      <div class="module-pager">
+        <a class="pager-link prev" href="module-01-introduction.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="title">01 · Introduction to OOP</span>
+        </a>
+        <a class="pager-link next" href="module-03-constructors.html">
+          <span class="dir">Next &rarr;</span>
+          <span class="title">03 · Constructors &amp; Initialization</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="../../dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="../../js/script.js"></script>
+</body>
+</html>

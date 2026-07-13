@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interfaces — Object Oriented Pattern and Design | MBSTU ICT</title>
+<meta name="description" content="Java interfaces, implementing multiple interfaces, default methods, and functional interfaces with lambdas." />
+<link rel="icon" href="../../assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">
+      <img class="brand-mark" src="../../assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html">Courses</a>
+      <a class="dept-link" href="../../dept-info.html" title="ICT Department info">
+        <img src="../../assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="editor-layout">
+    <aside class="file-tree">
+      <div class="file-tree-title">oop / modules</div>
+      <a href="module-01-introduction.html"><span class="num">01</span> Introduction to OOP</a>
+      <a href="module-02-encapsulation.html"><span class="num">02</span> Encapsulation</a>
+      <a href="module-03-constructors.html"><span class="num">03</span> Constructors &amp; Initialization</a>
+      <a href="module-04-inheritance.html"><span class="num">04</span> Inheritance</a>
+      <a href="module-05-polymorphism.html"><span class="num">05</span> Polymorphism</a>
+      <a href="module-06-abstraction.html"><span class="num">06</span> Abstraction</a>
+      <a href="module-07-interfaces.html" class="active"><span class="num">07</span> Interfaces</a>
+      <a href="module-08-static-members.html"><span class="num">08</span> Static vs Instance</a>
+      <a href="module-09-solid-principles.html"><span class="num">09</span> SOLID Principles</a>
+      <a href="module-10-design-patterns.html"><span class="num">10</span> Design Patterns</a>
+    </aside>
+
+    <div class="editor-main">
+      <div class="tab-bar">
+        <a href="../../index.html">Courses</a><span class="sep">/</span>
+        <a href="index.html">ObjectOrientedPatternAndDesign</a><span class="sep">/</span>
+        <span class="current">module-07-interfaces.html</span>
+      </div>
+
+      <span class="module-kicker">Module 07 / 10</span>
+      <h1 class="mt-0">Interfaces</h1>
+
+      <div class="objectives">
+        <h4>By the end of this module, you'll be able to:</h4>
+        <ul>
+          <li>Declare and implement an interface in Java</li>
+          <li>Implement more than one interface in a single class</li>
+          <li>Understand default methods and when to reach for an interface over an abstract class</li>
+          <li>Recognize a functional interface and implement it with a lambda expression</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        
+      <h3>A contract, not a blueprint</h3>
+      <p>An <code>interface</code> declares a set of methods a class promises to provide, without saying anything about how. Where an abstract class is a partial blueprint (it can hold fields and shared code), an interface is closer to a pure contract: "any class that implements me can be trusted to have these methods."</p>
+
+      <h3>Implementing multiple interfaces</h3>
+      <p>A Java class can only <code>extend</code> one other class, but it can <code>implement</code> as many interfaces as it needs. This is how Java offers something like multiple inheritance — of type, not of implementation.</p>
+
+      <h3>Default methods</h3>
+      <p>Since Java 8, an interface can include <code>default</code> methods — methods with a real body. This lets an interface evolve over time (adding new default methods) without breaking every class that already implements it.</p>
+
+      <h3>Functional interfaces &amp; lambdas</h3>
+      <p>An interface with exactly one abstract method is called a <strong>functional interface</strong>. Instead of writing a whole class to implement it, Java lets you provide just the method body inline as a <strong>lambda expression</strong> — a compact way to pass behaviour around as if it were a value.</p>
+    
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Payable.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public interface Payable {
+    double calculatePayment(); // no body — a contract
+
+    // default method — has a body, optional to override
+    default void printPayslip() {
+        System.out.println(&quot;Payment due: &quot; + calculatePayment());
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Employee.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public interface Auditable {
+    void logForAudit();
+}
+
+// implementing TWO interfaces at once
+public class Employee implements Payable, Auditable {
+    private String name;
+    private double hoursWorked;
+    private double hourlyRate;
+
+    public Employee(String name, double hoursWorked, double hourlyRate) {
+        this.name = name;
+        this.hoursWorked = hoursWorked;
+        this.hourlyRate = hourlyRate;
+    }
+
+    @Override
+    public double calculatePayment() {
+        return hoursWorked * hourlyRate;
+    }
+
+    @Override
+    public void logForAudit() {
+        System.out.println(&quot;Audit log: &quot; + name + &quot; paid &quot; + calculatePayment());
+    }
+
+    public static void main(String[] args) {
+        Employee e = new Employee(&quot;Joy&quot;, 160, 250);
+        e.printPayslip(); // inherited default method
+        e.logForAudit();
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>FunctionalInterfaceDemo.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">@FunctionalInterface
+interface Discount {
+    double apply(double price); // exactly one abstract method
+}
+
+public class FunctionalInterfaceDemo {
+    public static void main(String[] args) {
+        // implement the interface inline with a lambda — no separate class needed
+        Discount tenPercentOff = price -&gt; price * 0.9;
+        Discount flatHundredOff = price -&gt; price - 100;
+
+        System.out.println(tenPercentOff.apply(2000));   // 1800.0
+        System.out.println(flatHundredOff.apply(2000));  // 1900.0
+    }
+}</code></pre>
+      </div>
+
+      <div class="takeaways">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>An interface is a contract of method signatures a class promises to fulfil</li>
+          <li>A class can implement many interfaces even though it can extend only one class</li>
+          <li>Default methods let an interface carry shared behaviour and evolve without breaking existing code</li>
+          <li>A functional interface (one abstract method) can be implemented inline with a lambda expression</li>
+        </ul>
+      </div>
+
+      <div class="module-pager">
+        <a class="pager-link prev" href="module-06-abstraction.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="title">06 · Abstraction</span>
+        </a>
+        <a class="pager-link next" href="module-08-static-members.html">
+          <span class="dir">Next &rarr;</span>
+          <span class="title">08 · Static vs Instance</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="../../dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="../../js/script.js"></script>
+</body>
+</html>

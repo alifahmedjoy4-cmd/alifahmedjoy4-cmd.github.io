@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Design Patterns — Object Oriented Pattern and Design | MBSTU ICT</title>
+<meta name="description" content="An introduction to design patterns with Java examples of Singleton, Factory, Observer, and Builder." />
+<link rel="icon" href="../../assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">
+      <img class="brand-mark" src="../../assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html">Courses</a>
+      <a class="dept-link" href="../../dept-info.html" title="ICT Department info">
+        <img src="../../assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="editor-layout">
+    <aside class="file-tree">
+      <div class="file-tree-title">oop / modules</div>
+      <a href="module-01-introduction.html"><span class="num">01</span> Introduction to OOP</a>
+      <a href="module-02-encapsulation.html"><span class="num">02</span> Encapsulation</a>
+      <a href="module-03-constructors.html"><span class="num">03</span> Constructors &amp; Initialization</a>
+      <a href="module-04-inheritance.html"><span class="num">04</span> Inheritance</a>
+      <a href="module-05-polymorphism.html"><span class="num">05</span> Polymorphism</a>
+      <a href="module-06-abstraction.html"><span class="num">06</span> Abstraction</a>
+      <a href="module-07-interfaces.html"><span class="num">07</span> Interfaces</a>
+      <a href="module-08-static-members.html"><span class="num">08</span> Static vs Instance</a>
+      <a href="module-09-solid-principles.html"><span class="num">09</span> SOLID Principles</a>
+      <a href="module-10-design-patterns.html" class="active"><span class="num">10</span> Design Patterns</a>
+    </aside>
+
+    <div class="editor-main">
+      <div class="tab-bar">
+        <a href="../../index.html">Courses</a><span class="sep">/</span>
+        <a href="index.html">ObjectOrientedPatternAndDesign</a><span class="sep">/</span>
+        <span class="current">module-10-design-patterns.html</span>
+      </div>
+
+      <span class="module-kicker">Module 10 / 10</span>
+      <h1 class="mt-0">Design Patterns</h1>
+
+      <div class="objectives">
+        <h4>By the end of this module, you'll be able to:</h4>
+        <ul>
+          <li>Explain what a design pattern is and why they&#x27;re named and catalogued</li>
+          <li>Recognize the three broad categories of patterns: creational, structural, behavioural</li>
+          <li>Implement Singleton, Factory, Observer, and Builder in Java</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        
+      <h3>What a design pattern is</h3>
+      <p>A design pattern isn't a piece of code you copy in — it's a named, reusable solution to a problem that keeps showing up in object oriented design. Naming the pattern gives a team a shared vocabulary: saying "let's use a Factory here" communicates a whole shape of solution in three words.</p>
+      <p>Patterns are usually grouped into three families: <strong>creational</strong> (how objects get created), <strong>structural</strong> (how classes and objects are composed into larger structures), and <strong>behavioural</strong> (how objects communicate and share responsibility). Below are examples covering all three.</p>
+
+      <h3>Singleton — exactly one instance</h3>
+      <p>Sometimes you want exactly one instance of a class to exist for the whole application — a configuration manager, a connection pool. Singleton guarantees this by making the constructor private and exposing a single access point.</p>
+
+      <h3>Factory — delegate the "new"</h3>
+      <p>Instead of calling <code>new</code> directly and hard-coding a concrete class everywhere it's needed, a Factory method centralizes object creation, so callers ask for "a notification" without needing to know or care whether that means an <code>EmailNotification</code> or an <code>SmsNotification</code>.</p>
+
+      <h3>Observer — notify on change</h3>
+      <p>The Observer pattern lets one object (the <em>subject</em>) automatically notify a list of other objects (the <em>observers</em>) whenever something changes, without the subject needing to know any details about them beyond a common interface.</p>
+
+      <h3>Builder — construct step by step</h3>
+      <p>When an object has many optional fields, a constructor with ten parameters becomes unreadable at the call site. The Builder pattern constructs the object step by step, one clearly named method call at a time, and only assembles the final object at the end.</p>
+    
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Singleton.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class AppConfig {
+    private static AppConfig instance; // the one and only instance
+    private String environment;
+
+    private AppConfig() { // private — nobody outside can call &quot;new AppConfig()&quot;
+        environment = &quot;production&quot;;
+    }
+
+    public static AppConfig getInstance() {
+        if (instance == null) {
+            instance = new AppConfig();
+        }
+        return instance;
+    }
+
+    public String getEnvironment() { return environment; }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>NotificationFactory.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">interface Notification {
+    void send(String message);
+}
+
+class EmailNotification implements Notification {
+    public void send(String message) { System.out.println(&quot;Email: &quot; + message); }
+}
+
+class SmsNotification implements Notification {
+    public void send(String message) { System.out.println(&quot;SMS: &quot; + message); }
+}
+
+class NotificationFactory {
+    public static Notification create(String type) {
+        return switch (type) {
+            case &quot;email&quot; -&gt; new EmailNotification();
+            case &quot;sms&quot; -&gt; new SmsNotification();
+            default -&gt; throw new IllegalArgumentException(&quot;Unknown type: &quot; + type);
+        };
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>ObserverExample.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">import java.util.ArrayList;
+import java.util.List;
+
+interface Observer {
+    void update(double newPrice);
+}
+
+class StockTicker {
+    private List&lt;Observer&gt; observers = new ArrayList&lt;&gt;();
+    private double price;
+
+    public void addObserver(Observer o) { observers.add(o); }
+
+    public void setPrice(double price) {
+        this.price = price;
+        for (Observer o : observers) {
+            o.update(price); // notify everyone watching, automatically
+        }
+    }
+}
+
+class PriceDisplay implements Observer {
+    public void update(double newPrice) {
+        System.out.println(&quot;Price updated: &quot; + newPrice);
+    }
+}
+
+public class ObserverDemo {
+    public static void main(String[] args) {
+        StockTicker ticker = new StockTicker();
+        ticker.addObserver(new PriceDisplay());
+        ticker.setPrice(102.5); // PriceDisplay reacts automatically
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>StudentBuilder.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Student {
+    private final String name;   // required
+    private final int roll;      // required
+    private final String department; // optional
+    private final String club;       // optional
+
+    private Student(Builder b) {
+        this.name = b.name;
+        this.roll = b.roll;
+        this.department = b.department;
+        this.club = b.club;
+    }
+
+    public String toString() {
+        return name + &quot; (&quot; + roll + &quot;), &quot; + department + &quot;, club: &quot; + club;
+    }
+
+    public static class Builder {
+        private final String name;
+        private final int roll;
+        private String department = &quot;Undeclared&quot;; // sensible default
+        private String club = &quot;None&quot;;
+
+        public Builder(String name, int roll) { // required fields go here
+            this.name = name;
+            this.roll = roll;
+        }
+
+        public Builder department(String department) {
+            this.department = department;
+            return this; // return &quot;this&quot; so calls can be chained
+        }
+
+        public Builder club(String club) {
+            this.club = club;
+            return this;
+        }
+
+        public Student build() {
+            return new Student(this);
+        }
+    }
+
+    public static void main(String[] args) {
+        Student s = new Student.Builder(&quot;Alif&quot;, 104)
+                .department(&quot;ICT&quot;)
+                .club(&quot;Robotics Club&quot;)
+                .build(); // reads like a sentence, no 10-argument constructor
+
+        System.out.println(s);
+    }
+}</code></pre>
+      </div>
+
+      <div class="takeaways">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>A design pattern is a named, reusable shape of solution — not code to copy verbatim</li>
+          <li>Singleton controls how many instances exist; Factory controls how instances get created; Observer controls how objects react to change</li>
+          <li>Builder makes constructing an object with many optional fields readable, one step at a time</li>
+          <li>Patterns are built entirely from the pillars covered earlier in this course — encapsulation, inheritance, polymorphism, and abstraction</li>
+        </ul>
+      </div>
+
+      <div class="module-pager">
+        <a class="pager-link prev" href="module-09-solid-principles.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="title">09 · SOLID Principles</span>
+        </a>
+        <a class="pager-link next" href="index.html"><span class="dir">Finished &rarr;</span><span class="title">Back to course overview</span></a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="../../dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="../../js/script.js"></script>
+</body>
+</html>

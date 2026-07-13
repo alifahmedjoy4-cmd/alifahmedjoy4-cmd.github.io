@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Static vs Instance Members — Object Oriented Pattern and Design | MBSTU ICT</title>
+<meta name="description" content="The difference between static (class-level) and instance (object-level) fields and methods in Java." />
+<link rel="icon" href="../../assets/ict-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/style.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../index.html">
+      <img class="brand-mark" src="../../assets/ict-logo.svg" alt="MBSTU ICT logo" />
+      <span>MBSTU ICT<small>Course Portfolio</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="../../index.html">Courses</a>
+      <a class="dept-link" href="../../dept-info.html" title="ICT Department info">
+        <img src="../../assets/ict-logo.svg" alt="" aria-hidden="true" />
+        <span>Dept. Info</span>
+      </a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="editor-layout">
+    <aside class="file-tree">
+      <div class="file-tree-title">oop / modules</div>
+      <a href="module-01-introduction.html"><span class="num">01</span> Introduction to OOP</a>
+      <a href="module-02-encapsulation.html"><span class="num">02</span> Encapsulation</a>
+      <a href="module-03-constructors.html"><span class="num">03</span> Constructors &amp; Initialization</a>
+      <a href="module-04-inheritance.html"><span class="num">04</span> Inheritance</a>
+      <a href="module-05-polymorphism.html"><span class="num">05</span> Polymorphism</a>
+      <a href="module-06-abstraction.html"><span class="num">06</span> Abstraction</a>
+      <a href="module-07-interfaces.html"><span class="num">07</span> Interfaces</a>
+      <a href="module-08-static-members.html" class="active"><span class="num">08</span> Static vs Instance</a>
+      <a href="module-09-solid-principles.html"><span class="num">09</span> SOLID Principles</a>
+      <a href="module-10-design-patterns.html"><span class="num">10</span> Design Patterns</a>
+    </aside>
+
+    <div class="editor-main">
+      <div class="tab-bar">
+        <a href="../../index.html">Courses</a><span class="sep">/</span>
+        <a href="index.html">ObjectOrientedPatternAndDesign</a><span class="sep">/</span>
+        <span class="current">module-08-static-members.html</span>
+      </div>
+
+      <span class="module-kicker">Module 08 / 10</span>
+      <h1 class="mt-0">Static vs Instance Members</h1>
+
+      <div class="objectives">
+        <h4>By the end of this module, you'll be able to:</h4>
+        <ul>
+          <li>Explain the difference between static and instance members</li>
+          <li>Use a static field to track state shared across every object of a class</li>
+          <li>Know when static is the right tool, and when it isn&#x27;t</li>
+          <li>Use a static initializer block to set up static state once, when the class is first loaded</li>
+        </ul>
+      </div>
+
+      <div class="prose">
+        
+      <h3>Instance members — one copy per object</h3>
+      <p>Every field and method you've seen so far has been an <strong>instance member</strong>: each object gets its own separate copy. Two <code>Student</code> objects have two independent <code>name</code> fields.</p>
+
+      <h3>Static members — one copy per class</h3>
+      <p>A field or method marked <code>static</code> belongs to the <em>class itself</em>, not to any one object. There's exactly one copy, shared by every instance — and you can access it without creating an object at all, using <code>ClassName.member</code>.</p>
+      <p>This is the right tool when data or behaviour is genuinely about the class as a whole rather than about one particular object — a running count of how many objects have been created, a shared configuration constant, or a utility method like <code>Math.sqrt()</code> that doesn't need any object's state.</p>
+
+      <h3>Static initializer blocks</h3>
+      <p>Sometimes setting up a static field takes more than one line. A <code>static { ... }</code> block runs exactly once — the first time the class is loaded, before any object of it is created — and is the natural place for that setup.</p>
+
+      <h3>When not to use it</h3>
+      <p>Reach for static sparingly. If a method needs to work with a specific object's data, it should be an instance method. Overusing static fields is a common way to accidentally recreate global variables, which brings back the exact problem OOP was designed to avoid — data anyone can reach and mutate from anywhere.</p>
+    
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>Student.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class Student {
+    private String name;             // instance field — one per object
+    private static int totalStudents = 0; // static field — one per class
+
+    public Student(String name) {
+        this.name = name;
+        totalStudents++; // every new Student increments the shared counter
+    }
+
+    public static int getTotalStudents() { // static method — no object needed
+        return totalStudents;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Student.getTotalStudents()); // 0
+
+        Student s1 = new Student(&quot;Rafi&quot;);
+        Student s2 = new Student(&quot;Alif&quot;);
+        Student s3 = new Student(&quot;Nadia&quot;);
+
+        System.out.println(Student.getTotalStudents()); // 3 — shared across all objects
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-block-head">
+          <span>AppConstants.java</span>
+          <button class="copy-btn" type="button">Copy</button>
+        </div>
+        <pre><code class="language-java">public class AppConstants {
+    static final String[] DEPARTMENTS;
+
+    // static initializer block — runs once, when the class is first loaded
+    static {
+        DEPARTMENTS = new String[] { &quot;CSE&quot;, &quot;ICT&quot;, &quot;EEE&quot;, &quot;ME&quot; };
+        System.out.println(&quot;AppConstants loaded with &quot; + DEPARTMENTS.length + &quot; departments.&quot;);
+    }
+
+    public static void main(String[] args) {
+        for (String dept : AppConstants.DEPARTMENTS) {
+            System.out.println(dept);
+        }
+    }
+}</code></pre>
+      </div>
+
+      <div class="takeaways">
+        <h4>Key takeaways</h4>
+        <ul>
+          <li>Instance members belong to each object separately; static members belong to the class as a whole</li>
+          <li>Static is right for data or behaviour that isn&#x27;t tied to any single object&#x27;s state</li>
+          <li>A static block runs once, when the class loads, useful for multi-step static setup</li>
+          <li>Overusing static fields recreates the global-state problem OOP is meant to solve</li>
+        </ul>
+      </div>
+
+      <div class="module-pager">
+        <a class="pager-link prev" href="module-07-interfaces.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="title">07 · Interfaces</span>
+        </a>
+        <a class="pager-link next" href="module-09-solid-principles.html">
+          <span class="dir">Next &rarr;</span>
+          <span class="title">09 · SOLID Principles</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; 2026 MBSTU ICT Course Portfolio — built by alifahmedjoy4-cmd</p>
+    <div class="footer-links">
+      <a href="../../dept-info.html">Department</a>
+      <a href="https://github.com/alifahmedjoy4-cmd" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+<script>hljs.highlightAll();</script>
+<script src="../../js/script.js"></script>
+</body>
+</html>
