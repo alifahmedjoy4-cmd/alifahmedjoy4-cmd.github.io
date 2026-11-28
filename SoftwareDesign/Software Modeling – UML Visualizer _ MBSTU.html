@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Modeling – UML Visualizer | MBSTU</title>
+<style>
+:root{--bg:#f3f5fa;--fg:#1b2233;--mut:#5d667a;--card:#fff;--bd:#d9dfec;--ac:#2f6fe4;--ac2:#14b8a6;--hl:#eaf1ff;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--fg:#e6e9f2;--mut:#98a2b8;--card:#161d30;--bd:#27314a;--ac:#6ea0ff;--hl:#1c2740;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1220;--fg:#e6e9f2;--mut:#98a2b8;--card:#161d30;--bd:#27314a;--ac:#6ea0ff;--hl:#1c2740;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
+header{background:linear-gradient(135deg,#0b1a3a,#1d3f8f 60%,#0f766e);color:#fff;padding:calc(34px + env(safe-area-inset-top,0px)) 20px 28px;text-align:center}
+.tag{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:8px 0 4px}
+.sub{opacity:.85;margin:0 0 18px}
+.people{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:960px;margin:auto}
+.pc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 18px;text-align:left;min-width:250px;flex:1 1 280px;font-size:.92rem}
+.pc b.l{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.pc .n{font-size:1.1rem;font-weight:700}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+nav.tabs button,.sub-tabs button{border:1px solid var(--bd);background:transparent;color:var(--fg);padding:8px 14px;border-radius:999px;cursor:pointer;font:600 .88rem system-ui,sans-serif;white-space:nowrap}
+nav.tabs button.on,.sub-tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+main{max-width:980px;margin:auto;padding:22px 16px 50px;position:relative}
+.panel:not(.on){position:absolute;left:16px;right:16px;visibility:hidden;height:0;overflow:hidden;pointer-events:none}
+h2{font-size:1.9rem;margin:6px 0 4px}
+.lead{color:var(--mut);margin:0 0 12px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.badges span{background:var(--hl);border:1px solid var(--bd);border-radius:8px;padding:3px 10px;font-size:.82rem}
+.badges b{color:var(--ac)}
+.sub-tabs{display:flex;gap:8px;margin:12px 0}
+.sp:not(.on){position:absolute;left:0;right:0;visibility:hidden;height:0;overflow:hidden;pointer-events:none}
+.sp{position:relative}
+details{background:var(--card);border:1px solid var(--bd);border-radius:10px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:12px 0}
+details[open] summary{border-bottom:1px solid var(--bd);margin-bottom:8px}
+details h4{margin:14px 0 4px;color:var(--ac)}
+code{background:var(--hl);padding:1px 6px;border-radius:4px;font-family:ui-monospace,monospace;font-size:.86em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:12px 0;overflow-x:auto}
+.card h4{margin:0 0 8px}
+.mermaid{text-align:center}
+.note{background:var(--hl);border-left:4px solid var(--ac2);padding:8px 12px;border-radius:4px;font-size:.92rem;margin:10px 0}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:22px 16px;border-top:1px solid var(--bd)}
+footer b{color:var(--fg)}
+</style>
+</head>
+<body>
+<header>
+<div class="tag">Software Engineering and Project Management · MBSTU</div>
+<h1>Software Modeling – UML Visualizer</h1>
+<p class="sub">Dept. of ICT · Mawlana Bhashani Science and Technology University</p>
+<div class="people">
+<div class="pc"><b class="l">Submitted By</b><div class="n">Alif Ahmed Joy</div>ID: IT24015<br>Session: 2023-24<br>Department of ICT, MBSTU</div>
+<div class="pc"><b class="l">Course Title</b><div class="n">Software Engineering and Project Management</div><br><b class="l">Supervised By</b>Dr. Ziaur Rahman<br>Professor, Department of ICT, MBSTU</div>
+</div>
+</header>
+
+<nav class="tabs" id="tabs">
+<button class="on" data-t="uc">Use Case</button><button data-t="pk">Package</button><button data-t="cl">Class</button><button data-t="sq">Sequence</button><button data-t="au">Adv. Use Case</button><button data-t="st">State</button><button data-t="ac">Activity</button>
+</nav>
+
+<main>
+
+<div class="panel on" id="uc">
+<h2>Use Case Diagrams</h2>
+<p class="lead">Who uses the system, and what can they do with it?</p>
+<div class="badges"><span><b>Shows:</b> actors &amp; functions</span><span><b>Level:</b> requirements</span><span><b>Example:</b> Mail order system</span></div>
+<div class="sub-tabs"><button class="on" data-s="uc-1">📖 Tutorial</button><button data-s="uc-2">🔬 Diagrams</button></div>
+<div class="sp on" id="uc-1">
+<details open><summary>What is a use case diagram?</summary>
+<p><b>Actors</b> sit outside the <b>system boundary</b>; <b>use cases</b> (ovals) are the functions inside. Lines are <b>communication relationships</b>.</p></details>
+<details><summary>Use case description template</summary>
+<p>Name, unique ID, actors, <b>preconditions</b> (state before), <b>flow of events</b> (the steps), <b>postconditions</b> (state after).</p>
+<h4>Example: PayVAT (UC1)</h4>
+<p>Actors: Company, Government. Pre: end of a business quarter. Flow: company starts it; system computes VAT owed; system sends electronic payment. Post: Government receives the correct VAT.</p></details>
+<details><summary>Branching in two ways</summary>
+<ul><li><b>Branch in the normal process:</b> an <i>if</i> inside the flow (basket empty → inform, terminate).</li>
+<li><b>Alternative flow:</b> can happen at any time (user leaves the screen or system).</li>
+<li><b>Loops</b> (<i>for</i>/<i>while</i>) are used rarely, e.g. FindProduct lists each product found.</li></ul></details>
+</div>
+<div class="sp" id="uc-2">
+<div class="card"><h4>Mail order system</h4><pre class="mermaid">
+flowchart LR
+C(["👤 Customer"])
+SC(["👤 Shipping Company"])
+D(["👤 Dispatcher"])
+subgraph S["Mail order system"]
+ P(["PlaceOrder"])
+ X(["CancelOrder"])
+ K(["CheckOrderStatus"])
+ G(["SendCatalog"])
+ H(["ShipProduct"])
+end
+C --- P
+C --- X
+C --- K
+C --- G
+H --- SC
+H --- D
+</pre></div>
+<div class="card"><h4>DisplayBasket flow (branching)</h4><pre class="mermaid">
+flowchart TB
+S["Customer selects 'display basket'"] --> Q{"Items in basket?"}
+Q -- no --> N["Inform: basket empty"] --> T(["Terminate"])
+Q -- yes --> L["Display items: ID, name, qty, price"] --> Z(["End"])
+L -. "alternative flow: leave screen" .-> Z
+</pre></div>
+</div>
+</div>
+
+<div class="panel" id="pk">
+<h2>Package Diagrams</h2>
+<p class="lead">Group elements logically and show how the groups depend on each other.</p>
+<div class="badges"><span><b>Shows:</b> subsystems &amp; dependencies</span><span><b>Level:</b> architecture</span></div>
+<div class="sub-tabs"><button class="on" data-s="pk-1">📖 Tutorial</button><button data-s="pk-2">🔬 Diagrams</button></div>
+<div class="sp on" id="pk-1">
+<details open><summary>Packages &amp; dependencies</summary>
+<p><b>Packages</b> logically group other elements (packages, classes…). A <b>dependency</b> from A to B means A is based on functionality provided by B, so changing B may affect A.</p></details>
+</div>
+<div class="sp" id="pk-2"><div class="card"><h4>AddressBook subsystems</h4><pre class="mermaid">
+flowchart TB
+V["«subsystem»<br/>AddressBookView"]
+C["«subsystem»<br/>AddressBookControl"]
+M["«subsystem»<br/>AddressBookModel"]
+V -.-> C
+C -.-> V
+C -.-> M
+V -.-> M
+</pre></div></div>
+</div>
+
+<div class="panel" id="cl">
+<h2>Class Diagrams</h2>
+<p class="lead">The static structure: classes, their members and how they relate.</p>
+<div class="badges"><span><b>Relations:</b> association, aggregation, composition, generalization, interface</span><span><b>Level:</b> design</span></div>
+<div class="sub-tabs"><button class="on" data-s="cl-1">📖 Tutorial</button><button data-s="cl-2">🔬 Diagrams</button></div>
+<div class="sp on" id="cl-1">
+<details open><summary>Classes</summary>
+<p>A box with name, attributes and operations. <code>+</code> public, <code>-</code> private. Operation syntax: <code>name(param: type): returnType</code>.</p></details>
+<details><summary>Associations &amp; multiplicity</summary>
+<p>Show how instances collaborate. Multiplicities (<code>1</code>, <code>*</code>, <code>1..*</code>, <code>0..1</code>) sit at each end; labels give the association name and roles. Associations are bi-directional by default; an arrow limits direction. A class can be associated with itself (reflexive).</p></details>
+<details><summary>Aggregation vs composition</summary>
+<h4>Aggregation</h4><p>Part-whole; parts may be <b>shared</b>. The part is created elsewhere and passed in: <code>new Order(a)</code>.</p>
+<h4>Composition</h4><p>Strong aggregation; parts <b>cannot be shared</b>. The whole creates its parts and exposes no getters to them.</p></details>
+<details><summary>Generalization &amp; interfaces</summary>
+<p>Generalization = inheritance; the label (discriminator) is the criterion, e.g. habitat. An <b>interface</b> is a contract: unrelated classes (a person and a machine) can both play the role "cashier".</p></details>
+</div>
+<div class="sp" id="cl-2">
+<div class="card"><h4>Associations &amp; multiplicity</h4><pre class="mermaid">
+classDiagram
+Employee "*" -- "1" Company : worksFor
+AdministrativeAssistant "*" -- "1..*" Manager : supervisor
+Company "1" -- "1" BoardOfDirectors
+Office "0..1" -- "*" Employee : allocatedTo
+Course "*" -- "*" Course : prerequisite
+Day "1" --> "*" Note
+</pre></div>
+<div class="card"><h4>Aggregation &amp; composition</h4><pre class="mermaid">
+classDiagram
+Order "*" o-- "1" Address
+Company "*" o-- "1" Address
+Building "1" *-- "*" Room
+</pre></div>
+<div class="card"><h4>Generalization &amp; interface</h4><pre class="mermaid">
+classDiagram
+class Cashier{
+ &lt;&lt;interface&gt;&gt;
+ +withdraw()
+ +deposit()
+}
+Animal &lt;|-- AquaticAnimal : habitat
+Animal &lt;|-- LandAnimal : habitat
+Person &lt;|-- Employee
+Machine &lt;|-- ATM
+Cashier &lt;|.. Employee
+Cashier &lt;|.. ATM
+</pre></div>
+</div>
+</div>
+
+<div class="panel" id="sq">
+<h2>Sequence Diagrams</h2>
+<p class="lead">How objects collaborate over time to realize a use case.</p>
+<div class="badges"><span><b>Shows:</b> messages in order</span><span><b>Constructs:</b> opt, alt, loop</span></div>
+<div class="sub-tabs"><button class="on" data-s="sq-1">📖 Tutorial</button><button data-s="sq-2">🔬 Diagrams</button></div>
+<div class="sp on" id="sq-1">
+<details open><summary>Why sequence diagrams?</summary>
+<p>A class diagram does not tell us how objects collaborate. In a sequence diagram, lifelines run down, arrows are messages, and rectangles are method executions.</p></details>
+<details><summary>Optional, alternative and iterative interactions</summary>
+<ul><li><code>opt [guard]</code>: happens only if the guard holds.</li><li><code>alt</code>: alternative flows with <code>[condition]</code> and <code>[else]</code>.</li><li><code>loop</code>: repeated interaction, e.g. <code>0..numPurchases</code>.</li></ul></details>
+</div>
+<div class="sp" id="sq-2">
+<div class="card"><h4>requestToRegister with opt</h4><pre class="mermaid">
+sequenceDiagram
+participant G as :GUI
+participant CS as :CourseSection
+participant S as aStudent:Student
+participant C as :Course
+participant R as :Registration
+G->>CS: requestToRegister(aStudent)
+CS->>C: prereq := getPrerequisite()
+CS->>S: hasPrerequisite := hasPassedCourse(prereq)
+opt [hasPrerequisite]
+ CS-->>R: create
+ R->>S: addToSchedule
+ R->>CS: addToRegistrationList
+end
+CS-->>G: return
+</pre></div>
+<div class="card"><h4>computeTotal with loop</h4><pre class="mermaid">
+sequenceDiagram
+actor U as User
+participant B as :Bill
+participant P as :Purchase
+participant I as :Item
+U->>B: computeTotal
+loop 0..numPurchases
+ B->>P: getSubtotal
+ P->>I: getUnitPrice
+end
+</pre></div>
+</div>
+</div>
+
+<div class="panel" id="au">
+<h2>Use Cases – Advanced Features</h2>
+<p class="lead">Generalization, include and extend.</p>
+<div class="badges"><span><b>Relations:</b> specialization, «include», «extend»</span><span><b>Example:</b> Open file</span></div>
+<div class="sub-tabs"><button class="on" data-s="au-1">📖 Tutorial</button><button data-s="au-2">🔬 Diagrams</button></div>
+<div class="sp on" id="au-1">
+<details open><summary>Specialization</summary>
+<p>Actors and use cases can be specialized. "Open file by typing name" and "Open file by browsing" each refine an abstract step of "Open file".</p></details>
+<details><summary>«extend» vs «include»</summary>
+<ul><li><b>«extend»:</b> a branching flow that is complex or reused and can stand alone (Attempt to open file that does not exist, UC3).</li>
+<li><b>«include»:</b> part of the normal flow that is complex or reused and can stand alone (Browse for file, UC5).</li></ul>
+<div class="note">After UC3, the main flow of UC2 continues at step 4. After UC5, UC4 continues at step 4.</div></details>
+</div>
+<div class="sp" id="au-2"><div class="card"><h4>Open file</h4><pre class="mermaid">
+flowchart TB
+U(["Ordinary User"]) --- OF(["Open file"])
+A(["System Administrator"]) -->|specializes| U
+T(["Open file by typing name"]) -->|specializes| OF
+B(["Open file by browsing"]) -->|specializes| OF
+E(["Attempt to open file that does not exist"]) -. "«extend»" .-> T
+B -. "«include»" .-> BR(["Browse for file"])
+</pre></div></div>
+</div>
+
+<div class="panel" id="st">
+<h2>State Diagrams</h2>
+<p class="lead">The states of a system or object and the events that move it between them.</p>
+<div class="badges"><span><b>Elements:</b> states, transitions, start/end</span><span><b>Examples:</b> tic-tac-toe, traffic light</span></div>
+<div class="sub-tabs"><button class="on" data-s="st-1">📖 Tutorial</button><button data-s="st-2">🔬 Diagrams</button></div>
+<div class="sp on" id="st-1">
+<details open><summary>States &amp; transitions</summary>
+<p>At any time the system is in one state (rounded rectangle). A black circle is the start state; a circle with a ring is an end state. A transition is instantaneous and labelled <code>trigger [guard] / action</code>.</p></details>
+<details><summary>Entry, exit, do</summary>
+<ul><li><code>entry/</code> runs whenever the state is entered.</li><li><code>exit/</code> runs whenever it is left.</li><li><code>do/</code> starts after entry and runs until it completes or the state is exited.</li></ul></details>
+<details><summary>Time-outs and conditions</summary><p>Triggers can be time based, e.g. <code>after(25s)</code> in a traffic light controller.</p></details>
+</div>
+<div class="sp" id="st-2">
+<div class="card"><h4>Tic-tac-toe</h4><pre class="mermaid">
+stateDiagram-v2
+[*] --> XTurn
+XTurn --> OTurn
+OTurn --> XTurn
+XTurn --> XWin
+XTurn --> Tie
+OTurn --> Tie
+OTurn --> OWin
+XWin --> [*]
+Tie --> [*]
+OWin --> [*]
+</pre></div>
+<div class="card"><h4>Traffic light</h4><pre class="mermaid">
+stateDiagram-v2
+direction LR
+[*] --> RedLight
+RedLight --> GreenLight : after(30s)
+GreenLight --> YellowLight : after(25s)
+YellowLight --> RedLight : after(5s)
+</pre></div>
+<div class="card"><h4>Entry / exit / do</h4><pre class="mermaid">
+stateDiagram-v2
+ProposeSelection --> MusicPlaying : press button
+MusicPlaying --> ProposeSelection
+MusicPlaying : do / play chosen selection
+WaitingForUserInput : entry / welcome
+WaitingForUserInput : exit / thanks
+</pre></div>
+</div>
+</div>
+
+<div class="panel" id="ac">
+<h2>Activity Diagrams</h2>
+<p class="lead">Model a process or algorithm, including concurrent activities.</p>
+<div class="badges"><span><b>Elements:</b> fork, join, decision, swimlane</span><span><b>Example:</b> course registration</span></div>
+<div class="sub-tabs"><button class="on" data-s="ac-1">📖 Tutorial</button><button data-s="ac-2">🔬 Diagrams</button></div>
+<div class="sp on" id="ac-1">
+<details open><summary>Concurrency</summary>
+<ul><li><b>Fork:</b> one incoming, many outgoing; execution splits into concurrent threads.</li>
+<li><b>Join:</b> many incoming, one outgoing; waits until all incoming transitions occur.</li>
+<li><b>Rendezvous:</b> many incoming and many outgoing.</li></ul></details>
+<details><summary>Swimlanes</summary><p>Partition activities among the classes (or actors) responsible for them.</p></details>
+</div>
+<div class="sp" id="ac-2"><div class="card"><h4>Course registration with swimlanes</h4><pre class="mermaid">
+flowchart TB
+subgraph CourseSection
+ S([Start]) --> R["Receive course registration request"]
+ R --> F{{"fork"}}
+ F --> V["Verify course not full"]
+ V --> Q2{"full?"}
+ Q2 -- notFull --> J{{"join"}}
+ Q2 -- full --> E2([End])
+ J --> CR["Complete registration"] --> E3([End])
+end
+subgraph Student
+ F --> CP["Check prerequisites"]
+ CP --> Q1{"has prereqs?"}
+ Q1 -- hasPrereqs --> M(( ))
+ Q1 -- doesNotHavePrereqs --> SP["Check special permission"]
+ SP --> Q3{"permission?"}
+ Q3 -- hasPermission --> M
+ Q3 -- noPermission --> E1([End])
+ M --> J
+end
+</pre></div></div>
+</div>
+
+</main>
+<footer>Software Engineering and Project Management · Dept. of ICT, MBSTU<br>
+Prepared by <b>Alif Ahmed Joy</b> (IT24015, Session 2023-24) · Supervised by <b>Dr. Ziaur Rahman</b>, Professor · Built for educational purposes</footer>
+<script>
+function wire(sel,attr,scope){
+ document.querySelectorAll(sel+' button').forEach(function(b){
+  b.addEventListener('click',function(){
+   var host=b.parentElement, id=b.getAttribute(attr);
+   host.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+   var kids=scope(host);
+   kids.forEach(function(k){k.classList.toggle('on',k.id===id)});
+   if(attr==='data-t')window.scrollTo({top:0});
+  });
+ });
+}
+wire('#tabs','data-t',function(){return Array.prototype.slice.call(document.querySelectorAll('.panel'))});
+document.querySelectorAll('.sub-tabs').forEach(function(h){
+ var p=h.parentElement;
+ h.querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click',function(){
+   h.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+   p.querySelectorAll(':scope > .sp').forEach(function(s){s.classList.toggle('on',s.id===b.getAttribute('data-s'))});
+  });
+ });
+});
+</script>
+
+<!--claude-mermaid-runtime-begin:3847-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+</body>
+</html>
