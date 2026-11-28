@@ -105,6 +105,16 @@ Q -- no --> N["Inform: basket empty"] --> T(["Terminate"])
 Q -- yes --> L["Display items: ID, name, qty, price"] --> Z(["End"])
 L -. "alternative flow: leave screen" .-> Z
 </pre></div>
+<div class="card"><h4>PayVAT (UC1)</h4><pre class="mermaid">
+flowchart LR
+C(["👤 Company"])
+G(["👤 Government"])
+subgraph S["VAT system"]
+ P(["PayVAT"])
+end
+C --- P
+P --- G
+</pre></div>
 </div>
 </div>
 
@@ -126,6 +136,27 @@ V -.-> C
 C -.-> V
 C -.-> M
 V -.-> M
+</pre></div>
+<div class="card"><h4>Packages group classes (illustrative)</h4><pre class="mermaid">
+flowchart LR
+subgraph View["AddressBookView"]
+ CW["ContactWindow"]
+end
+subgraph Control["AddressBookControl"]
+ CC["ContactController"]
+end
+subgraph Model["AddressBookModel"]
+ CT["Contact"]
+ AD["Address"]
+end
+CW -.-> CC
+CC -.-> CT
+CT --- AD
+</pre></div>
+<div class="card"><h4>Meaning of a dependency</h4><pre class="mermaid">
+flowchart LR
+A["Package A"] -. "A is based on functionality of B" .-> B["Package B"]
+B -. "changing B may affect A" .-> A
 </pre></div></div>
 </div>
 
@@ -219,6 +250,20 @@ loop 0..numPurchases
  P->>I: getUnitPrice
 end
 </pre></div>
+<div class="card"><h4>alt: alternative flows</h4><pre class="mermaid">
+sequenceDiagram
+participant s as sender
+participant r1 as receiver1
+participant r2 as receiver2
+alt condition1
+ s->>r1: message1(parameters)
+ s->>r2: message2(parameters)
+else condition2
+ s->>r1: message3(parameters)
+else else
+ s->>r2: message4(parameters)
+end
+</pre></div>
 </div>
 </div>
 
@@ -243,6 +288,22 @@ T(["Open file by typing name"]) -->|specializes| OF
 B(["Open file by browsing"]) -->|specializes| OF
 E(["Attempt to open file that does not exist"]) -. "«extend»" .-> T
 B -. "«include»" .-> BR(["Browse for file"])
+</pre></div>
+<div class="card"><h4>UC2: Open file by typing name (with extend)</h4><pre class="mermaid">
+flowchart TB
+A["User chooses Open command"] --> B["File open dialog appears"] --> C["User selects text field and types file name"]
+C --> D{"File exists?"}
+D -- yes --> E["User confirms selection"]
+D -- no --> X["extend UC3: file not found, app shows message, user corrects name"]
+X --> E
+E --> F["Dialog disappears, file contents available"]
+</pre></div>
+<div class="card"><h4>UC4: Open file by browsing (with include)</h4><pre class="mermaid">
+flowchart TB
+A["User chooses Open command"] --> B["File open dialog appears"] --> C["include UC5: Browse for file"]
+C --> L{"Desired file displayed?"}
+L -- no --> M["User selects a directory"] --> N["App shows directory contents"] --> L
+L -- yes --> O["User selects the file"] --> P["User confirms selection"] --> Q["Dialog disappears"]
 </pre></div></div>
 </div>
 
@@ -324,6 +385,37 @@ subgraph Student
  Q3 -- noPermission --> E1([End])
  M --> J
 end
+</pre></div>
+<div class="card"><h4>Course registration without swimlanes</h4><pre class="mermaid">
+flowchart TB
+S([Start]) --> R["Receive course registration request"]
+R --> F{{"fork"}}
+F --> CP["Check prerequisites"]
+F --> V["Verify course not full"]
+CP --> Q1{"has prereqs?"}
+Q1 -- hasPrereqs --> M(( ))
+Q1 -- doesNotHavePrereqs --> SP["Check special permission"]
+SP --> Q3{"permission?"}
+Q3 -- hasPermission --> M
+Q3 -- noPermission --> E1([End])
+V --> Q2{"full?"}
+Q2 -- notFull --> J{{"join"}}
+Q2 -- full --> E2([End])
+M --> J
+J --> CR["Complete registration"] --> E3([End])
+</pre></div>
+<div class="card"><h4>Fork, join and rendezvous</h4><pre class="mermaid">
+flowchart LR
+I1([Incoming]) --> Fk{{"fork"}}
+Fk --> T1["Thread 1"]
+Fk --> T2["Thread 2"]
+T1 --> Jn{{"join"}}
+T2 --> Jn
+Jn --> O1([Outgoing])
+A1["In 1"] --> Rv{{"rendezvous"}}
+A2["In 2"] --> Rv
+Rv --> B1["Out 1"]
+Rv --> B2["Out 2"]
 </pre></div></div>
 </div>
 
