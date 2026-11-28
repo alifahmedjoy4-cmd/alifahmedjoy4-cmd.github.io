@@ -422,6 +422,18 @@ Rv --> B2["Out 2"]
 </main>
 <footer>Software Engineering and Project Management · Dept. of ICT, MBSTU<br>
 Prepared by <b>Alif Ahmed Joy</b> (IT24015, Session 2023-24) · Supervised by <b>Dr. Ziaur Rahman</b>, Professor · Built for educational purposes</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+window.addEventListener('load',function(){
+ setTimeout(function(){
+  if(!window.mermaid)return;
+  var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  mermaid.initialize({startOnLoad:false,theme:dark?'dark':'default',securityLevel:'loose'});
+  var todo=Array.prototype.filter.call(document.querySelectorAll('pre.mermaid'),function(p){return !p.querySelector('svg')&&!p.getAttribute('data-processed')});
+  if(todo.length)mermaid.run({nodes:todo});
+ },1200);
+});
+</script>
 <script>
 function wire(sel,attr,scope){
  document.querySelectorAll(sel+' button').forEach(function(b){
